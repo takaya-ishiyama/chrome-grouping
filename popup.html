@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>Chrome Grouping</title>
+<style>
+  body { width: 280px; margin: 20px; font: 14px system-ui; color: #182842 }
+  h1, label { display: flex; align-items: center; gap: 10px }
+  h1 { font-size: 18px; margin: 0 0 18px }
+  label { justify-content: space-between; margin: 14px 0 }
+  input { appearance: none; background: #8792a2; border-radius: 12px; padding: 3px; width: 38px; cursor: pointer }
+  input:before { content: ""; display: block; background: white; border-radius: 50%; width: 16px; height: 16px }
+  input:checked { background: #2456ce }
+  input:checked:before { transform: translateX(16px) }
+  select, button { font: inherit; border: 0; border-radius: 8px; padding: 8px; cursor: pointer; background: #edf2fc; color: inherit }
+  button { width: 100%; margin-top: 8px; font-weight: 600; padding: 11px }
+  #group { background: #2456ce; color: white }
+  button:hover { filter: brightness(.94) }
+  p { font-size: 12px; color: #51627c; margin-bottom: 0 }
+</style>
+<h1><img src="icons/32.png" alt="">Chrome Grouping</h1>
+<label>自動グルーピング<input type="checkbox" role="switch" id="enabled"></label>
+<label>最小タブ数<select id="minimum">
+  <option>2</option><option>3</option><option>4</option><option>5</option>
+</select></label>
+<button id="group">今すぐグルーピング</button>
+<button id="release">自動グループをすべて解除</button>
+<p role="status">全ウィンドウが対象です。分割ビューは除外します。</p>
+<script type="module" src="popup.mjs"></script>
+</html>
